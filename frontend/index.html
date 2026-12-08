@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenBox · mapa 3D</title>
+<meta name="claude:search" content="Mapa 3D interativo de um data center, com fileiras de racks e equipamentos gerados a partir do inventário. A pessoa gira a sala, alterna camadas de status, temperatura, energia, espaço livre e cliente, e clica num rack para ver a elevação e os detalhes. Visual de console técnico com painéis claros sobre cena escura, parecido com uma ferramenta DCIM ou um gêmeo digital de sala de servidores.">
+<link rel="stylesheet" href="assets/css/app.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/" } }
+</script>
+</head>
+<body>
+<canvas id="stage" aria-label="Mapa 3D da sala"></canvas>
+
+<div id="boot" class="boot" role="status">
+  <div class="boot-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#glyph"/></svg></div>
+  <p>Carregando inventário <span id="boot-bytes">…</span></p>
+</div>
+
+<aside class="console" id="console" aria-label="Controles do mapa">
+  <header class="brand">
+    <svg class="glyph" viewBox="0 0 32 32" aria-hidden="true"><use href="#glyph"/></svg>
+    <div>
+      <div class="wordmark">openbox</div>
+      <div class="site" id="site-name">—</div>
+    </div>
+  </header>
+
+  <div class="rooms" id="rooms" role="tablist" aria-label="Sala"></div>
+
+  <label class="search">
+    <span class="sr">Buscar</span>
+    <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Rack, equipamento, IP, série, cliente">
+    <kbd>/</kbd>
+  </label>
+  <ul class="results" id="results" role="listbox" hidden></ul>
+
+  <section class="block">
+    <h2>Camada</h2>
+    <ul class="layers" id="layers" role="radiogroup" aria-label="Camada"></ul>
+  </section>
+
+  <section class="block" id="legend-block">
+    <h2 id="legend-title">Legenda</h2>
+    <div id="legend"></div>
+  </section>
+
+  <section class="block totals" id="totals" aria-label="Totais da sala"></section>
+</aside>
+
+<nav class="views" aria-label="Câmera">
+  <button data-view="overview">Visão geral</button>
+  <button data-view="aisle">Corredor frio</button>
+  <button data-view="top">Planta</button>
+  <span class="hint">Arraste para girar · botão direito move · roda aproxima · <kbd>Esc</kbd> volta</span>
+</nav>
+
+<aside class="sheet" id="sheet" aria-label="Detalhes do rack" hidden>
+  <button class="close" id="sheet-close" aria-label="Fechar detalhes">×</button>
+  <div id="sheet-body"></div>
+</aside>
+
+<div class="tip" id="tip" hidden></div>
+<div class="toast" id="toast" role="status" hidden></div>
+<p class="sample-note">Dados de exemplo no formato da API do NetBox · sem telemetria ao vivo</p>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="glyph" viewBox="0 0 32 32">
+    <path d="M16 3 28 9.5v13L16 29 4 22.5v-13z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M4 9.5 16 16l12-6.5M16 16v13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M9 14.2v3M9 19v1.4" stroke="#f2c318" stroke-width="2.6" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
+<script type="module" src="assets/js/main.js"></script>
+</body>
+</html>
