@@ -14,7 +14,9 @@ boot().catch((e) => {
   console.error(e);
   const b = $('#boot');
   b.classList.add('err');
-  b.querySelector('p').textContent = `Não foi possível carregar o inventário: ${e.message}`;
+  b.querySelector('p').textContent = /WebGL/i.test(e.message)
+    ? 'Este navegador não liberou WebGL, que o mapa 3D precisa. Ative a aceleração de hardware ou use outro navegador.'
+    : `Não foi possível carregar o inventário: ${e.message}`;
 });
 
 async function boot() {
